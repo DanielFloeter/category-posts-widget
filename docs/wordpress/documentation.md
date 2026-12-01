@@ -198,12 +198,3 @@ A **Query Loop** can be turned into this block with "Transform" in the block too
 
 A **classic widget** of this plugin in a widget area turns into the block the same way.
 
-## Template links
-
-In the list of categories, a link **Edit template (…)** opens the template with which the archive of the category is shown, directly in the site editor. If only a general template applies, e.g. "All Archives", **Create own template** copies it for this category.
-
-The list of posts gets **Default single template** and **Archive template (Posts page)** next to "All | Published".
-
-Which links are shown is set under *Settings → Category Posts*. Tags, custom taxonomies, pages and custom post types: [Pro version](https://tiptoppress.com/term-and-category-based-posts-widget/).
-
-![Template links in the list of categories](images/template-links.png)

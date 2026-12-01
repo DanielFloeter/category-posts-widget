@@ -51,7 +51,6 @@ A premium version of that free block available at [tiptoppress.com](https://tipt
 * Filter by post status: Published, scheduled, private
 * Add option for post offset (use two or more blocks after another)
 * Show the archive title as the block title
-* "Edit template" links in the category and post lists
 * Item Title heading level buttons
 * Option to hide posts which have no thumbnail
 * Set a default thumbnail
