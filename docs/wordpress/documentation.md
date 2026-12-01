@@ -16,10 +16,11 @@ For archive and other templates there is the variation **Category Posts of the P
 
 The settings are in the block sidebar:
 
-- **Content tab:** Title, Filter, General and Footer
-- **Settings tab:** Post details and Styles
+- **Content tab:** Filter and General
+- **Settings tab:** Title and Post details
+- **Styles tab:** the styles of the title, the list item and each placeholder, and the built-in CSS
 
-WordPress versions without a Content tab show the first group in the Settings tab and the second one in the Styles tab.
+WordPress versions without a Content tab show Title, Filter and General in the Settings tab and Post details in the Styles tab.
 
 Each panel shows the most used settings. More settings are in the **⋮ menu** of the panel. Choose a setting there to show it. "Reset all" in the same menu sets the panel back to its defaults.
 
@@ -103,7 +104,7 @@ Sticky posts are shown first.
 
 What happens if no post matches:
 
-- **Show an empty block:** title and footer are shown.
+- **Show an empty block:** the title is shown.
 - **Hide the block:** nothing is shown.
 - **Show text:** the given text is shown. It can contain the placeholders of the title.
 
@@ -122,14 +123,6 @@ What happens if no post matches:
 - **Pagination:** links to the next and previous pages of the list.
 
 ![More posts](images/more-posts.png)
-
-## Footer
-
-- **Footer link text:** a link below the list, e.g. "More news".
-- **Footer link URL:** the address of the link.
-- **Open footer link in new tab**
-
-![Footer settings](images/footer.png)
 
 ## Post details
 
@@ -180,6 +173,23 @@ Note: [How it works? and Examples.](https://tiptoppress.com/template-arrange-pos
 ![Thumbnail settings](images/thumbnail.png)
 
 - **Width** and **Height:** Auto keeps the image ratio.
+- **Image size:** sets the width to one of the image sizes of the site, e.g. "Medium (300 px)". The height follows the aspect ratio. "Custom" keeps the width you typed.
+- **Aspect ratio:** the ratio of all thumbnails, width to height. The **Crop** button beside it opens the Crop dialog.
+  - **Free:** the height stays as it is.
+  - **Original:** each image keeps its own ratio.
+  - The ratios of WordPress and of the theme, e.g. "Square - 1:1" or "Wide - 16:9".
+
+### Crop dialog
+
+The **Crop** button in the block toolbar or beside "Aspect ratio" opens a dialog like "Edit media" → "Crop": on the left the first thumbnail of the preview with a frame, on the right the aspect ratio.
+
+![Crop dialog](images/crop.png)
+
+- Choose a ratio, or **Free** and drag the edges of the frame for a ratio of your own.
+- The frame always stays in the middle: each thumbnail is cut from the middle of its image.
+- **Apply** sets the ratio for the thumbnails of all posts in the list.
+
+The button is only there if the template contains %thumb%.
 - **Hover effect:** None, Darker, Brighter, Zoom in, Blur or Icon.
 - **Post format indicator:** an icon for posts with a post format (video, gallery, …), at a corner or in the center. "HTML without styling" leaves the style to the theme.
 - **Do not wrap thumbnail with text:** the text stays beside the image instead of flowing around it.
@@ -187,6 +197,33 @@ Note: [How it works? and Examples.](https://tiptoppress.com/template-arrange-pos
 - **Symbols:** for logos and icons instead of photos. The whole image is scaled to fit instead of filling the space.
 
 ## Styles
+
+The Styles tab has a panel for each part of the list: the block title, the list item, each placeholder of the template, and "Load more" or the pagination. A panel is only shown if its part is in the list. The settings apply to this part in all posts of the list.
+
+| Panel | Settings |
+|---|---|
+| Block title, Title, Date, Author, Number of comments | Text color, Font size, Appearance, Letter case; hover color (not for Date) |
+| Excerpt | The same, plus Line height |
+| More link | Text styles, plus Background, Padding, Margin and Border: e.g. a button |
+| Terms (%category% and %post_tag%) | Text styles and box styles: e.g. badges |
+| List item | Background, Padding, Margin and Border |
+| Load more, Pagination, Current page | Text and box styles, Justification; Gap between the page numbers of the pagination |
+
+Each panel shows "Font size" (the list item "Margin"). More settings are in its ⋮ menu.
+
+### Pick a style by a click in the preview
+
+While the Styles tab is open, click a part of the list in the preview, e.g. a date. Its panel is highlighted and scrolled into view. All dates of the list get a frame: a change applies to all of them.
+
+![Dates picked by a click in the preview](images/styles-pick.png)
+
+- The first click selects the block. Then click the part.
+- A click into a post beside the placeholders picks the list item. So do clicks on thumbnails, shortcodes and empty placeholders.
+- In the other tabs a click in the preview does nothing.
+
+### Built-in CSS
+
+The panel **Styles** at the bottom:
 
 - **Disable the built-in CSS:** no CSS of the block. All styling is up to your own CSS.
 - **Disable only font styles:** no font styles of the block.

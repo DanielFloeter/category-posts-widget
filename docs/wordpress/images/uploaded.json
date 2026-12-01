@@ -12,8 +12,8 @@
   "width": 280
  },
  "images/query-type-matching.png": {
-  "id": 20263,
-  "url": "https://tiptoppress.com/wp-content/uploads/2026/11/category-posts-block-query-type-matching.png",
+  "id": 20295,
+  "url": "https://tiptoppress.com/wp-content/uploads/2026/12/category-posts-block-query-type-matching.png",
   "alt": "Query type Matching",
   "width": 248
  },
@@ -23,12 +23,6 @@
   "alt": "More posts",
   "width": 280
  },
- "images/footer.png": {
-  "id": 20265,
-  "url": "https://tiptoppress.com/wp-content/uploads/2026/11/category-posts-block-footer.png",
-  "alt": "Footer settings",
-  "width": 280
- },
  "images/template.png": {
   "id": 20266,
   "url": "https://tiptoppress.com/wp-content/uploads/2026/11/category-posts-block-template.png",
@@ -36,8 +30,8 @@
   "width": 280
  },
  "images/thumbnail.png": {
-  "id": 20267,
-  "url": "https://tiptoppress.com/wp-content/uploads/2026/11/category-posts-block-thumbnail.png",
+  "id": 20296,
+  "url": "https://tiptoppress.com/wp-content/uploads/2026/12/category-posts-block-thumbnail.png",
   "alt": "Thumbnail settings",
   "width": 280
  },
@@ -45,6 +39,18 @@
   "id": 20268,
   "url": "https://tiptoppress.com/wp-content/uploads/2026/11/category-posts-block-template-links.png",
   "alt": "Template links in the list of categories",
+  "width": null
+ },
+ "images/crop.png": {
+  "id": 20293,
+  "url": "https://tiptoppress.com/wp-content/uploads/2026/12/category-posts-block-crop.png",
+  "alt": "Crop dialog",
+  "width": null
+ },
+ "images/styles-pick.png": {
+  "id": 20294,
+  "url": "https://tiptoppress.com/wp-content/uploads/2026/12/category-posts-block-styles-pick.png",
+  "alt": "Dates picked by a click in the preview",
   "width": null
  }
 }
