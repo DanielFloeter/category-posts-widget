@@ -860,8 +860,8 @@ export default function Edit({ attributes, setAttributes, clientId, context, isS
 							isBlock
 							onChange={ ( value ) => setAttributes( { queryType: value } ) }
 							help={ {
-								default: __( 'Display exactly the posts of the page the list is on.', 'category-posts' ),
-								context: __( 'Display posts of the category of the page: on a category archive that category, on a post its categories, without the post itself.', 'category-posts' ),
+								default: __( 'Query filters come from the current page, archive or search.', 'category-posts' ),
+								context: __( 'Display posts related by category.', 'category-posts' ),
 								custom: __( 'Display posts based on the settings below only.', 'category-posts' ),
 							}[ queryType ] }
 							__next40pxDefaultSize
@@ -875,7 +875,7 @@ export default function Edit({ attributes, setAttributes, clientId, context, isS
 							<>
 								<ToggleControl
 									label={ __( 'Match by category', 'category-posts' ) }
-									help={ __( 'Off, the list follows only the settings below. Tags, custom taxonomies, post types, authors, dates and the search: Pro version.', 'category-posts' ) }
+									help={ __( 'Off, all categories.', 'category-posts' ) }
 									checked={ matchCategory }
 									onChange={ ( value ) => setAttributes( { contextSame: value ? [ 'tax:category' ] : [] } ) }
 									__nextHasNoMarginBottom
@@ -1498,7 +1498,7 @@ export default function Edit({ attributes, setAttributes, clientId, context, isS
 				  */}
 				{ defaultOnSingular && (
 					<Notice status="warning" isDismissible={ false } className="cpwp-block-notice">
-						{ __( 'Query type "Default" shows the posts of the page the list is on. A single view (e.g. post, page, 404) has no posts to take over, use "Matching" or "Custom" here, or place the list in an archive template.', 'category-posts' ) }
+						{ __( 'Query type "Default" shows the posts of the current page, archive or search. A single view (e.g. post, page, 404) has no posts to take over, use "Matching" or "Custom" here, or place the list in an archive template.', 'category-posts' ) }
 					</Notice>
 				) }
 				<div
