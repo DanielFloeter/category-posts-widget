@@ -101,7 +101,7 @@ function build_block_instance( $attributes ) {
 	$instance['no_match_handling']      = isset( $attributes['noMatchHandling'] ) ? $attributes['noMatchHandling'] : 'nothing';
 	$instance['no_match_text']          = isset( $attributes['noMatchText'] ) ? $attributes['noMatchText'] : '';
 	$instance['default_thunmbnail']     = isset( $attributes['defaultThunmbnail'] ) ? $attributes['defaultThunmbnail'] : 0;
-	$instance['ver']                    = isset( $attributes['ver'] ) ? $attributes['ver'] : '5.2.0';
+	$instance['ver']                    = isset( $attributes['ver'] ) ? $attributes['ver'] : '5.3.0';
 	$instance['context']                = CONTEXT_BLOCK;
 
 	// Color, typography and boxes of single placeholders and of the elements

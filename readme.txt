@@ -3,8 +3,8 @@ Contributors: mark-k, kometschuh, mkrdip
 Donate link: https://wordpress.org/support/plugin/category-posts/reviews/
 Tags: recent posts, latest posts, post list, post thumbnails, load more
 Requires at least: 6.6
-Tested up to: 7.1
-Stable tag: 5.2.0
+Tested up to: 7.2
+Stable tag: 5.3.0
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -115,6 +115,10 @@ Is 'All categories' selected in the Filter panel: Use the text field 'Title link
 == Changelog ==
 [Read more on our blog ...](https://tiptoppress.com/blog/)
 
+= 5.3.0 - December 1st 2026 =
+* Styles per placeholder, picked by a click in the preview
+* Image ratio dialog
+
 = 5.2.0 - November 10th 2026 =
 * Pagination
 * Query types: "Default", "Matching" and "Custom". Take over the query of the page, e.g. on archive templates
@@ -122,7 +126,6 @@ Is 'All categories' selected in the Filter panel: Use the text field 'Title link
 * Transform a Query Loop block into this block
 * Block supports for color, spacing, typography and border
 * "Content" tab in the block sidebar (WordPress 7.0+)
-* "Edit template" links in the category and post lists
 * Bugfixes
 
 = 5.1.2 - October 19th 2026 =
