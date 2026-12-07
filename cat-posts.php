@@ -164,8 +164,14 @@ function register_virtual_widgets() {
 						$class = __NAMESPACE__ . '\Widget';
 						$widgetclass = new $class();
 						$allsettings = $widgetclass->get_settings();
-						$settings = isset( $allsettings[ str_replace( $widget_base . '-', '', $widget ) ] ) ? $allsettings[ str_replace( $widget_base . '-', '', $widget ) ] : false;
-						$repository->addWidget( $widget, new Virtual_Widget( $widget, $widget, $settings ) );
+						$number      = str_replace( $widget_base . '-', '', $widget );
+						// A sidebar can still list a widget whose settings are gone
+						// (site cloning, migration, deleted widget). WordPress does not
+						// render it, so there is nothing to register either.
+						if ( ! isset( $allsettings[ $number ] ) || ! is_array( $allsettings[ $number ] ) ) {
+							continue;
+						}
+						$repository->addWidget( $widget, new Virtual_Widget( $widget, $widget, $allsettings[ $number ] ) );
 					}
 				}
 			}
@@ -320,8 +326,10 @@ function get_template_regex() {
  */
 function upgrade_settings( $settings ) {
 
-	if ( isset( $setting ) && is_countable( $setting ) && 0 === count( $settings ) ) {
-		return default_settings();
+	// Anything that is not an array (e.g. false for a widget without saved
+	// settings) is treated like an empty instance, which gets the defaults below.
+	if ( ! is_array( $settings ) ) {
+		$settings = array();
 	}
 
 	// Whether $settings carries any of the pre-4.8 display flags that

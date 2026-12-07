@@ -3141,3 +3141,37 @@ class testContextQuery extends WP_UnitTestCase {
 		$this->assertSame( array( 'n2', 'n3' ), $this->titles( implode( $preview->get_elements_HTML( $instance, $this->posts['n1'], 0, 0 ) ) ) );
 	}
 }
+
+/**
+ * A sidebar that lists a widget without saved settings (issue #10).
+ */
+class testOrphanedSidebarWidget extends WP_UnitTestCase {
+
+	/**
+	 * Settings that are not an array get the same defaults as an empty instance.
+	 */
+	public function testUpgradeSettingsWithoutArray() {
+		$expected = \categoryPosts\upgrade_settings( array() );
+		$this->assertSame( $expected, \categoryPosts\upgrade_settings( false ) );
+		$this->assertSame( $expected, \categoryPosts\upgrade_settings( null ) );
+	}
+
+	/**
+	 * The orphaned widget is skipped, the other one is still registered.
+	 */
+	public function testRegisterVirtualWidgetsSkipsWidgetsWithoutSettings() {
+		update_option( 'widget_category-posts', array( 2 => array( 'title' => 'Saved' ), '_multiwidget' => 1 ) );
+		wp_set_sidebars_widgets(
+			array(
+				'wp_inactive_widgets' => array(),
+				'sidebar-1'           => array( 'category-posts-2', 'category-posts-999' ),
+			)
+		);
+
+		\categoryPosts\register_virtual_widgets();
+
+		$widgets = ( new \categoryPosts\Virtual_Widgets_Repository() )->getWidgets();
+		$this->assertArrayHasKey( 'category-posts-2', $widgets );
+		$this->assertArrayNotHasKey( 'category-posts-999', $widgets );
+	}
+}
