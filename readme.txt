@@ -4,7 +4,7 @@ Donate link: https://wordpress.org/support/plugin/category-posts/reviews/
 Tags: recent posts, latest posts, post list, post thumbnails, load more
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 5.3.0
+Stable tag: 5.3.1
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -114,6 +114,9 @@ Is 'All categories' selected in the Filter panel: Use the text field 'Title link
 
 == Changelog ==
 [Read more on our blog ...](https://tiptoppress.com/blog/)
+
+= 5.3.1 - December 7th 2026 =
+* Bugfix: Orphaned sidebar entries
 
 = 5.3.0 - December 1st 2026 =
 * Styles per placeholder, picked by a click in the preview

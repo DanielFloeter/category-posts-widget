@@ -257,7 +257,7 @@
 		},
 		"ver": {
 			"type": "string",
-			"default": "5.3.0"
+			"default": "5.3.1"
 		},
 		"instanceId": {
 			"type": "number"

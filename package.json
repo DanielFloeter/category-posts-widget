@@ -1,6 +1,6 @@
 {
 	"name": "category-posts-block",
-	"version": "5.3.0",
+	"version": "5.3.1",
 	"description": "Shows a list of recent posts from a category - with thumbnails, excerpt and a load more button.",
 	"author": "kometschuh",
 	"license": "GPL-2.0-or-later",
