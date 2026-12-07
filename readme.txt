@@ -14,54 +14,47 @@ Shows a list of recent posts from a category - with thumbnails, excerpt and a lo
 == Description ==
 Category Posts Block is a light block designed to do one thing and do it well: display the most recent posts from a certain category.
 
-= Category Posts Block =
-Use the "Category Posts" block in the Gutenberg editor to place the post list anywhere in your content. All options are available in the block sidebar panels: Title, Filter, Details, Thumbnail, Excerpt, Footer, Load more and General. Several blocks can be used on the same page, each with its own settings.
-
 = Term and Category based Posts Block =
 A premium version of that free block available at [tiptoppress.com](https://tiptoppress.com/) created for big Wordpress sites.
 
 = Premium features =
 * Custom Post Types, Events, Products support
-* Tags, custom taxonomies and authors as filters, with ANY, NOT and AND
-* Auto-sizing Grid layout
+* Filter by tags, taxonomies and authors (ANY, NOT, AND)
+* Grid and Masonry layouts
 * Image-Slider and News-Ticker (horizontal or vertical)
-* Masonry responsive grid layout
-* Query type "Matching" for tags, custom taxonomies, post type archives, author, date and search
+* Query type "Matching" for tags, taxonomies and more
 * Custom field support in the Template
 * Asymmetrical list layouts
 * Full background images
 * Shortcode support in the Template
-* Pagination with your own link text and number of links
-* Search term in the title
+* Pagination with own link texts and number of links
 * All free features
 * E-Mail support
-* More examples on the [demo pages](https://demo.tiptoppress.com/)
+
+More examples on the [demo pages](https://demo.tiptoppress.com/).
 
 = Features =
 * Block for the block editor and Site Editor.
-* Query types: "Default" takes over the query of the page (e.g. archive templates), "Matching" shows posts from the category of the current archive or post, "Custom" uses the block's own filter
+* Query types "Default", "Matching" and "Custom"
 * [Template](https://tiptoppress.com/template-arrange-post-details/) to arrange the post details.
-* The Template text can be a post details placeholder, plain text, HTML or a font-icons.
+* Template with placeholders, text, HTML and icons
+* Styles per placeholder, picked in the preview
 * 'Load more' button / Ajax API or pagination
-* Set thumbnail width & height / image crop with CSS (object-fit)
-* Option show post author, comment's count, post date
+* Thumbnail width & height, cropped with CSS (object-fit)
+* Image ratio dialog
 * Excerpt length and item title in lines (line-clamp)
-* Option exclude current post, also inside a Query Loop
+* Exclude the current post, also in a Query Loop
 * Date range filter
 * Filter by post status: Published, scheduled, private
-* Add option for post offset (use two or more blocks after another)
+* Post offset (use two or more blocks after another)
 * Show the archive title as the block title
-* Item Title heading level buttons
 * Option to hide posts which have no thumbnail
 * Set a default thumbnail
-* Option to set mouse hover effects for post thumbnail
+* Hover effects for the thumbnail
 * Fluid images (max-width in %)
-* One thumb dimension can be left empty
-* Font-icon support
-* New date format: Time since published
-* Option to touch device friendly "everything is a link"
+* Date format: Time since published
+* Touch friendly: "everything is a link"
 * Hide the block text, if there is no post
-* Classic editor: toolbar button to insert the shortcode
 
 = Documentation =
 * Full [documentation](https://tiptoppress.com/category-posts-widget/documentation/)
@@ -77,9 +70,9 @@ Automatic installation is the easiest option as WordPress handles the file trans
 
 1. Log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
 2. In the search field type “Category Posts Block” and click Search Plugins.
-3. Once you’ve found plugin, you can install it by simply clicking “Install Now”.
-4. Then, go to plugins page of WordPress admin activate the plugin.
-5. Add the "Category Posts Block" to a post, page or template in the editor.
+3. Then, go to plugins page of WordPress admin activate the plugin.
+4. Add the "Category Posts Block" to a post, page or template in the editor.
+5. Once you’ve found plugin, you can install it by simply clicking “Install Now”.
 
 = Manual installation =
 1. Download the plugin.
@@ -88,29 +81,29 @@ Automatic installation is the easiest option as WordPress handles the file trans
 4. Add the "Category Posts Block" to a post, page or template in the editor.
 
 == Frequently Asked Questions ==
-= Template, placeholder and post detail =
-Here You can control the [Post Detail parts](https://tiptoppress.com/category-posts-widget/documentation/#Post_details), which appears as part of the post item. All post detail will placed as placeholder. The text in the Template area can be a post details placeholder, plain text, HTML or HTML for SVG icons.
+= Template and placeholders =
+The Template arranges the [post details](https://tiptoppress.com/category-posts-widget/documentation/#Post_details) as placeholders, e.g. %title%, %thumb% or %excerpt%. Plain text, HTML and SVG icons work as well. [How it works and examples](https://tiptoppress.com/template-arrange-post-details/).
 
-[How it works? and examples.](https://tiptoppress.com/template-arrange-post-details/)
+For more layouts try the premium block: [Term and Category based Posts Block](https://tiptoppress.com/term-and-category-based-posts-widget/).
 
-For more layout options please try our premium block: [Term and Category based Posts Block](https://tiptoppress.com/term-and-category-based-posts-widget/).
+= How do I style a single placeholder? =
+Open the "Styles" tab and click the placeholder in the preview.
 
-= Use SVG icons =
-For SVG font-icon HTML we recommend the [WordPress Dashicons](https://developer.wordpress.org/resource/dashicons/), which are included as default and can be used without any font-icon including.
+= Which SVG icons can I use? =
+We recommend the [WordPress Dashicons](https://developer.wordpress.org/resource/dashicons/). They come with WordPress, no extra font needed.
 
-= The font-size is different from that of other blocks or Theme elements? =
-Use the option: 'Disable only font style' in the General panel.
+= The font size differs from other blocks or the theme? =
+Enable "Disable only font styles" in the "Styles" tab.
 
-= I want the title as a link pointing to the selected Categorie page? =
-Is just a single category selected in the Filter panel: Enable the check box "Make block title link".
-Is 'All categories' selected in the Filter panel: Use the text field 'Title link URL'.
+= How do I link the title to the category page? =
+Enable "Link the title" in the "Title" panel. With one category selected the title links to its category page, with "All Categories" to the "Title link URL".
 
 == Screenshots ==
 1. Front end of the block with SVG font-icon support for post formats, hover effects and post tags.
 2. The Template text-area with the placeholder buttons to arrange the post details.
-3. The Category Posts block in the editor: Template, item title heading level and excerpt settings.
-4. The Category Posts block in the editor: filter by query type, category, status, date range, sort order and offset.
-5. The Category Posts block used in the Site Editor, with the query type "Matching".
+3. The Category Posts block in the editor: filter by query type, category, status, date range, sort order and offset.
+4. The "Crop" dialog: one aspect ratio for the thumbnails of all posts in the list.
+5. Styles per placeholder: click a placeholder in the preview, e.g. the categories, and style it in the "Styles" tab.
 
 == Changelog ==
 [Read more on our blog ...](https://tiptoppress.com/blog/)
