@@ -28,6 +28,7 @@ A premium version of that free block available at [tiptoppress.com](https://tipt
 * Full background images
 * Shortcode support in the Template
 * Pagination with own link texts and number of links
+* Adjacent navigation: links to the previous and next term, date, author or post
 * All free features
 * E-Mail support
 
