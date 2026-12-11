@@ -109,6 +109,9 @@ Enable "Link the title" in the "Title" panel. With one category selected the tit
 == Changelog ==
 [Read more on our blog ...](https://tiptoppress.com/blog/)
 
+= Unreleased =
+* Bugfix: Widget in Elementor and other page builders without its CSS (thumbnail size, hover effect, line clamp). Custom CSS on `#category-posts-REPLACE_TO_ID-internal` needs the new id `#category-posts-inline-N-internal`
+
 = 5.3.1 - December 7th 2026 =
 * Bugfix: Orphaned sidebar entries
 

@@ -1883,6 +1883,20 @@ class Widget extends \WP_Widget {
 
 		$this->instance = $instance;
 
+		// Page builders render the widget outside of any sidebar and without a number
+		// of its own, Elementor passes the placeholder 'REPLACE_TO_ID' instead. Such a
+		// widget is unknown to register_virtual_widgets(), so wp_head() printed no CSS
+		// for it, and all of them shared the same id. Give each one an id of its own for
+		// this request and print its CSS together with its markup.
+		$original_number = $this->number;
+		$inline_css      = false;
+		if ( CONTEXT_WIDGET === $instance['context'] && empty( $instance['is_shortcode'] ) && is_string( $this->number ) && '' !== $this->number && ! is_numeric( $this->number ) ) {
+			static $inline_count = 0;
+			++$inline_count;
+			$this->number = 'inline-' . $inline_count;
+			$inline_css   = true;
+		}
+
 		$current_post_id = '';
 		if ( is_singular() ) {
 			$current_post_id = get_the_ID();
@@ -1892,6 +1906,20 @@ class Widget extends \WP_Widget {
 
 		if ( ( 'nothing' === $instance['no_match_handling'] ) || ! empty( $items ) ) {
 			echo $before_widget; // Xss ok. This is how widget actually expected to behave.
+
+			if ( $inline_css ) {
+				$virtual = new Virtual_Widget( WIDGET_BASE_ID . '-' . $this->number, WIDGET_BASE_ID, $instance );
+				$rules   = array();
+				$virtual->getCSSRules( CONTEXT_WIDGET, $rules );
+				unset( $virtual );
+				$css = '';
+				foreach ( $rules as $group ) {
+					$css .= implode( "\n", $group ) . "\n";
+				}
+				if ( '' !== trim( $css ) ) {
+					echo '<style>' . $css . '</style>'; // Xss ok. raw css output, can not be html escaped.
+				}
+			}
 
 			echo $this->titleHTML( $before_title, $after_title, $instance );
 
@@ -1941,7 +1969,7 @@ class Widget extends \WP_Widget {
 			$number = $this->number;
 			// a temporary hack to handle difference in the number in a true widget
 			// and the number format expected at the rest of the places.
-			if ( is_numeric( $number ) ) {
+			if ( is_numeric( $number ) || $inline_css ) {
 				$number = WIDGET_BASE_ID . '-' . $number;
 			}
 			if ( ! ( isset( $instance['is_shortcode'] ) && $instance['is_shortcode'] ) ) { // the internal id is needed only for widgets.
@@ -1966,6 +1994,8 @@ class Widget extends \WP_Widget {
 			echo $this->footerHTML( $instance );
 			echo $after_widget; // Xss ok. This is how widget actually expected to behave.
 		}
+
+		$this->number = $original_number;
 	}
 
 	/**

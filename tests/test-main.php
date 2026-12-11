@@ -3175,3 +3175,98 @@ class testOrphanedSidebarWidget extends WP_UnitTestCase {
 		$this->assertArrayNotHasKey( 'category-posts-999', $widgets );
 	}
 }
+
+/**
+ * A widget rendered by a page builder, outside of any sidebar. Elementor sets the
+ * number of the widget to the placeholder 'REPLACE_TO_ID' and calls widget().
+ */
+class testPageBuilderWidget extends WP_UnitTestCase {
+
+	public function setUp(): void {
+		parent::setUp();
+		$this->factory->post->create( array( 'post_title' => 'p1', 'post_status' => 'publish' ) );
+	}
+
+	/**
+	 * Render a widget the way Elementor does.
+	 *
+	 * @param mixed $number The widget number.
+	 *
+	 * @return array The HTML and the widget number after rendering.
+	 */
+	private function render( $number ) {
+		$widget = new \categoryPosts\Widget();
+		$widget->_set( $number );
+		ob_start();
+		$widget->widget(
+			array(
+				'before_widget' => '<div>',
+				'after_widget'  => '</div>',
+				'before_title'  => '',
+				'after_title'   => '',
+			),
+			array(
+				'num'         => 3,
+				'template'    => "%title%\n%thumb%",
+				'thumb_w'     => 80,
+				'thumb_h'     => 60,
+				'thumb_hover' => 'blur',
+			)
+		);
+		return array( ob_get_clean(), $widget->number );
+	}
+
+	/**
+	 * The id of the list in the HTML.
+	 */
+	private function list_id( $html ) {
+		$this->assertSame( 1, preg_match( '/<ul id="([^"]+)"/', $html, $m ) );
+		return $m[1];
+	}
+
+	public function testEachWidgetGetsItsOwnId() {
+		list( $first ) = $this->render( 'REPLACE_TO_ID' );
+		list( $second ) = $this->render( 'REPLACE_TO_ID' );
+
+		$this->assertStringNotContainsString( 'REPLACE_TO_ID', $first . $second );
+		$this->assertMatchesRegularExpression( '/^category-posts-inline-\d+-internal$/', $this->list_id( $first ) );
+		$this->assertNotSame( $this->list_id( $first ), $this->list_id( $second ) );
+	}
+
+	public function testCssIsPrintedWithTheWidget() {
+		list( $html ) = $this->render( 'REPLACE_TO_ID' );
+		$id = $this->list_id( $html );
+
+		$this->assertStringContainsString( '<style>', $html );
+		$this->assertStringContainsString( '#' . $id . ' .cat-post-thumbnail .cat-post-crop img {width: 80px;}', $html );
+		$this->assertStringContainsString( '#' . $id . ' .cat-post-thumbnail .cat-post-crop img {height: 60px;}', $html );
+		$this->assertStringContainsString( '#' . $id . ' .cat-post-blur:hover img', $html );
+	}
+
+	public function testNumberIsRestored() {
+		list( , $number ) = $this->render( 'REPLACE_TO_ID' );
+		$this->assertSame( 'REPLACE_TO_ID', $number );
+	}
+
+	public function testFooterScriptAddressesTheList() {
+		// Only the scripts the widget adds, not those of core (deprecation notices).
+		remove_all_actions( 'wp_footer' );
+		list( $html ) = $this->render( 'REPLACE_TO_ID' );
+		$id = $this->list_id( $html );
+
+		ob_start();
+		do_action( 'wp_footer' );
+		$footer = ob_get_clean();
+
+		$this->assertStringContainsString( $id, $footer );
+		$this->assertStringNotContainsString( 'REPLACE_TO_ID', $footer );
+	}
+
+	public function testSidebarWidgetIsUnchanged() {
+		list( $html, $number ) = $this->render( 7 );
+
+		$this->assertSame( 'category-posts-7-internal', $this->list_id( $html ) );
+		$this->assertStringNotContainsString( '<style>', $html );
+		$this->assertSame( 7, $number );
+	}
+}
